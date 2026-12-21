@@ -1,0 +1,964 @@
+[
+ {
+  "codigo": "PTS-LSI-01",
+  "titulo": "Laboratorio",
+  "empresa": "Lácteos San Ignacio",
+  "revision": "2026",
+  "fecha": "23-11-2026",
+  "objetivo": "Establecer el método de trabajo seguro para las actividades del laboratorio (análisis de agua, leche y productos, y toma de muestras), previniendo accidentes del trabajo y enfermedades profesionales.",
+  "epp": [
+   "Botas de seguridad blancas de goma, con punta de acero y suela antideslizante",
+   "Guantes de PVC o nitrilo (manejo de detergentes)",
+   "Antiparras de seguridad (lavado y preparación de químicos)",
+   "Mascarilla para gases y vapores (detergentes ácidos)",
+   "Lentes de seguridad o careta y manguillas (análisis Gerber)"
+  ],
+  "pasos": [
+   "Recepción y traslado de insumos",
+   "Test de cloro libre y pH del agua",
+   "Control de pH y humedad de la producción",
+   "Análisis de leche (crioscopia, acidez, densidad, Gerber)",
+   "Muestras microbiológicas de productos, manipuladores y superficies",
+   "Registro de temperatura de cámaras de frío",
+   "Limpieza y orden del laboratorio"
+  ],
+  "brechas": [],
+  "riesgos": [
+   {
+    "riesgo": "Sobreesfuerzo",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Caídas a nivel",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Caída de materiales o insumos",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con Bordes filosos",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con sustancias químicas a la piel, rostro u ojos",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Contacto con elementos cortopunzantes",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Caídas a nivel",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Riesgo biológico por contacto con muestras de leche cruda y superficies",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Contacto con ácido sulfúrico (quemaduras químicas, salpicaduras)",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Quemaduras por contacto con superficies calientes",
+    "nivel": "Tolerable"
+   }
+  ],
+  "pdf": "PTS L.S.I. 01 Laboratorio Revision 2026.pdf"
+ },
+ {
+  "codigo": "PTS-LSI-02",
+  "titulo": "Elaboración de queso fresco",
+  "empresa": "Lácteos San Ignacio",
+  "revision": "2026",
+  "fecha": "23-11-2026",
+  "objetivo": "Establecer el método de trabajo seguro para elaborar queso fresco (chacra y chacra 1 kg), previniendo accidentes del trabajo y enfermedades profesionales y resguardando la salud e integridad física de los trabajadores.",
+  "epp": [
+   "Botas de seguridad blancas de goma, con punta de acero y suela antideslizante",
+   "Guantes de PVC o nitrilo (manejo de detergentes)",
+   "Antiparras de seguridad (lavado y preparación de químicos)",
+   "Mascarilla para gases y vapores (detergentes ácidos)",
+   "Pechera impermeable",
+   "Protección auditiva cuando el nivel de ruido lo requiera",
+   "Guantes térmicos (pasteurización, superficies calientes)"
+  ],
+  "pasos": [
+   "Recepción y almacenamiento de leche",
+   "Filtrado, estandarización y pasteurización",
+   "Llenado de tina y pesaje de insumos",
+   "Adición de insumos y coagulación",
+   "Lirado (corte) y agitación",
+   "Desuerado parcial",
+   "Moldeado y desuerado",
+   "Paletizado y cámara de producción",
+   "Envasado y sellado",
+   "Cámara de despacho y distribución"
+  ],
+  "brechas": [],
+  "riesgos": [
+   {
+    "riesgo": "Golpeado por",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Caídas a nivel",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con electricidad",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Contacto con sustancias químicas",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Contacto con superficies a altas temperaturas",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con líquidos a altas temperaturas",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Caída al mismo nivel",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Sobreesfuerzo",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con electricidad",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Aprisionamiento",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con líquidos a altas temperaturas",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Sobreesfuerzo",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con bordes filosos",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Caídas al mismo nivel",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Caídas distinto nivel",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Golpeado por",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Movimiento repetitivo",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con aristas cortantes",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Postura forzada",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con electricidad",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Caída al mismo nivel",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Golpeado por",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Sobreesfuerzo",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con cloro (piel, ojos, vías respiratorias)",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Sobreesfuerzo al manipular bidones",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Exposición a ruido en sala de proceso",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Postura forzada y sobreesfuerzo en lirado y agitación",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Golpes por estructuras de la tina",
+    "nivel": "Tolerable"
+   }
+  ],
+  "pdf": "PTS L.S.I. 02 Elaboracion de Queso Fresco Revision 2026.pdf"
+ },
+ {
+  "codigo": "PTS-LSI-03",
+  "titulo": "Elaboración de quesos maduros",
+  "empresa": "Lácteos San Ignacio",
+  "revision": "2026",
+  "fecha": "23-11-2026",
+  "objetivo": "Establecer el método de trabajo seguro para elaborar quesos maduros (mantecoso, gouda y chanco), previniendo accidentes del trabajo y enfermedades profesionales.",
+  "epp": [
+   "Botas de seguridad blancas de goma, con punta de acero y suela antideslizante",
+   "Guantes de PVC o nitrilo (manejo de detergentes)",
+   "Antiparras de seguridad (lavado y preparación de químicos)",
+   "Mascarilla para gases y vapores (detergentes ácidos)",
+   "Pechera impermeable"
+  ],
+  "pasos": [
+   "Llenado de tina y control de grasa",
+   "Adición de insumos y coagulación (30-40 min)",
+   "Corte de cuajada y agitación",
+   "Lavado de cuajada y desuerado",
+   "Pre-prensado y salado en tina",
+   "Moldeo y prensado",
+   "Desmoldado, antihongos y sellado",
+   "Cámara de maduración"
+  ],
+  "brechas": [],
+  "riesgos": [
+   {
+    "riesgo": "Contacto con sustancias químicas",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Contacto con superficies a altas temperaturas",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con líquidos a altas temperaturas",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Caída al mismo nivel",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Sobreesfuerzo",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con electricidad",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Aprisionamiento",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con líquidos a altas temperaturas",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Sobreesfuerzo",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con bordes filosos",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Caídas al mismo nivel",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Caídas distinto nivel",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Golpeado por",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Atrapamiento",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Aprisionamiento",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con electricidad",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Caída de altura",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Golpeado por",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Caída al mismo nivel",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Aprisionamiento",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Exposición a ruido en sala de proceso",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Postura forzada y sobreesfuerzo en lirado y agitación",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Contacto con soda cáustica (quemaduras químicas)",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Contacto con vapor y agua a 52-62 °C",
+    "nivel": "Moderado"
+   }
+  ],
+  "pdf": "PTS L.S.I. 03 Elaboracion de Quesos Maduros Revision 2026.pdf"
+ },
+ {
+  "codigo": "PTS-LSI-04",
+  "titulo": "Envasado de queso fresco",
+  "empresa": "Lácteos San Ignacio",
+  "revision": "2026",
+  "fecha": "23-11-2026",
+  "objetivo": "Establecer el método de trabajo seguro para envasar queso fresco, chacra y chacra 1 kg, previniendo accidentes del trabajo y enfermedades profesionales.",
+  "epp": [
+   "Botas de seguridad blancas de goma, con punta de acero y suela antideslizante",
+   "Guantes de PVC o nitrilo (manejo de detergentes)",
+   "Antiparras de seguridad (lavado y preparación de químicos)",
+   "Mascarilla para gases y vapores (detergentes ácidos)",
+   "Pechera impermeable"
+  ],
+  "pasos": [
+   "Preparar y sanitizar equipos y estaciones",
+   "Traslado del pallet desde la cámara (2 personas)",
+   "Retiro de lainas y desmoldado",
+   "Envasado y pesaje en potes",
+   "Sellado con máquina Flow pack",
+   "Envasado manual chacra 1 kg",
+   "Paletizado y cámara de despacho",
+   "Producto Chacrita con la merma del día"
+  ],
+  "brechas": [],
+  "riesgos": [
+   {
+    "riesgo": "Movimiento repetitivo",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con aristas cortantes",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Postura forzada",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con electricidad",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Caída al mismo nivel",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Golpeado por",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Sobreesfuerzo",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Carga manual de pallets con transpaleta (golpes y sobreesfuerzo)",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Cortes con cuchillo y puruña",
+    "nivel": "Moderado"
+   }
+  ],
+  "pdf": "PTS L.S.I. 04 Envasado de Queso Fresco Revision 2026.pdf"
+ },
+ {
+  "codigo": "PTS-LSI-05",
+  "titulo": "Elaboración de ricotta",
+  "empresa": "Lácteos San Ignacio",
+  "revision": "2026",
+  "fecha": "23-11-2026",
+  "objetivo": "Establecer el método de trabajo seguro para elaborar ricotta, previniendo accidentes del trabajo y enfermedades profesionales.",
+  "epp": [
+   "Botas de seguridad blancas de goma, con punta de acero y suela antideslizante",
+   "Guantes de PVC o nitrilo (manejo de detergentes)",
+   "Antiparras de seguridad (lavado y preparación de químicos)",
+   "Mascarilla para gases y vapores (detergentes ácidos)",
+   "Pechera impermeable"
+  ],
+  "pasos": [
+   "Preparación de moldes y llenado de olla con suero",
+   "Estabilización del suero (pH 5,0)",
+   "Calentamiento con vapor (65 °C)",
+   "Adición de sal y leche (hasta 90 °C)",
+   "Ácido cítrico y precipitación",
+   "Retiro de ricotta y moldeo",
+   "Reposo y cámara de frío",
+   "Vaciado de suero y lavado de ollas"
+  ],
+  "brechas": [],
+  "riesgos": [
+   {
+    "riesgo": "Contacto con líquidos y vapor a altas temperaturas",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Contacto con sustancias químicas (soda cáustica, ácido cítrico)",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Sobrecarga postural y sobreesfuerzo",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Caída al mismo nivel",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con electricidad",
+    "nivel": "Moderado"
+   }
+  ],
+  "pdf": "PTS L.S.I. 05 Elaboracion de Ricotta Revision 2026.pdf"
+ },
+ {
+  "codigo": "PTS-LSI-06",
+  "titulo": "Laminado de queso",
+  "empresa": "Lácteos San Ignacio",
+  "revision": "2026",
+  "fecha": "23-11-2026",
+  "objetivo": "Establecer el método de trabajo seguro para laminar queso con la laminadora manual, previniendo accidentes del trabajo y enfermedades profesionales.",
+  "epp": [
+   "Guante de malla de acero inoxidable con sujetador (laminado)",
+   "Guantes de nitrilo secos (aseo de la máquina)",
+   "Botas de seguridad blancas de goma con punta de acero",
+   "Antiparras y pechera (lavado)"
+  ],
+  "pasos": [
+   "Armado y revisión de la máquina",
+   "Desinfección y traslado de barras",
+   "Apertura del envase y antihongos",
+   "Laminado con guante de malla de acero",
+   "Retiro de aserrín (5 pasos)",
+   "Aseo de la máquina",
+   "Envasado y sellado",
+   "Traslado a bodega"
+  ],
+  "brechas": [],
+  "riesgos": [
+   {
+    "riesgo": "Contacto con objeto cortopunzantes",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Trabajo repetitivo",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con objeto cortante",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Contacto con electricidad",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Expuesto a postura forzada",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Sobreesfuerzo",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Atrapamiento",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Caída al mismo nivel",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Caída al mismo nivel por aserrín y restos de despunte en el piso",
+    "nivel": "Tolerable"
+   }
+  ],
+  "pdf": "PTS L.S.I. 06 Laminado de Queso Revision 2026.pdf"
+ },
+ {
+  "codigo": "PTS-LSI-07",
+  "titulo": "Envasado de ricotta",
+  "empresa": "Lácteos San Ignacio",
+  "revision": "2026",
+  "fecha": "23-11-2026",
+  "objetivo": "Establecer el método de trabajo seguro para envasar ricotta (1 kg y 200 g), previniendo accidentes del trabajo y enfermedades profesionales.",
+  "epp": [
+   "Botas de seguridad blancas de goma, con punta de acero y suela antideslizante",
+   "Guantes de PVC o nitrilo (manejo de detergentes)",
+   "Antiparras de seguridad (lavado y preparación de químicos)",
+   "Mascarilla para gases y vapores (detergentes ácidos)",
+   "Pechera impermeable"
+  ],
+  "pasos": [
+   "Codificación del material de envasado",
+   "Traslado de moldes desde la cámara",
+   "Batido de la ricotta (10 a 20 min)",
+   "Envasado en bolsa de 1 kg o pote de 200 g",
+   "Sellado",
+   "Canastillos y cámara de frío",
+   "Armado de cajas y paletizado",
+   "Traslado a cámara de despacho"
+  ],
+  "brechas": [],
+  "riesgos": [
+   {
+    "riesgo": "Atrapamiento en partes móviles de la batidora",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Aprisionamiento por selladora a presión",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Caída al mismo nivel",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Golpeado por",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Sobreesfuerzo",
+    "nivel": "Tolerable"
+   }
+  ],
+  "pdf": "PTS L.S.I. 07 Envasado de Ricotta Revision 2026.pdf"
+ },
+ {
+  "codigo": "PTS-LSI-09",
+  "titulo": "Sala de lavado de moldes y canastillos",
+  "empresa": "Lácteos San Ignacio",
+  "revision": "2026",
+  "fecha": "23-11-2026",
+  "objetivo": "Establecer el método de trabajo seguro para el lavado de canastillos, moldes y utensilios en la sala de lavado, previniendo accidentes del trabajo y enfermedades profesionales.",
+  "epp": [
+   "Botas de seguridad blancas de goma, con punta de acero y suela antideslizante",
+   "Guantes de PVC o nitrilo (manejo de detergentes)",
+   "Antiparras de seguridad (lavado y preparación de químicos)",
+   "Mascarilla para gases y vapores (detergentes ácidos)",
+   "Pechera impermeable",
+   "Careta facial o lentes de seguridad (lavado ácido)"
+  ],
+  "pasos": [
+   "Encendido y revisión de la máquina",
+   "Preparación de tinas (prelavado, desinfección, ácido)",
+   "Recepción y lavado de canastillos",
+   "Lavado de moldes de queso mantecoso",
+   "Lavado de moldes de queso fresco y ricotta",
+   "Lavado ácido manual",
+   "Apilado y orden de la sala"
+  ],
+  "brechas": [],
+  "riesgos": [
+   {
+    "riesgo": "Contacto con químicos",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Contacto con electricidad",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Contacto con líquidos a altas temperaturas",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Contacto con detergentes",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Contacto con aristas cortantes",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Caída al mismo nivel",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Sobrecarga postural",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Caída al mismo nivel",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con sustancias y diluyentes",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Salpicaduras de solución ácida al rostro",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Sobreesfuerzo y golpes al apilar canastillos y moldes",
+    "nivel": "Tolerable"
+   }
+  ],
+  "pdf": "PTS L.S.I. 09 Sala de Lavado de Moldes y Canastillos Revision 2026.pdf"
+ },
+ {
+  "codigo": "PTS-LSI-10",
+  "titulo": "Bodega de maduración",
+  "empresa": "Lácteos San Ignacio",
+  "revision": "2026",
+  "fecha": "23-11-2026",
+  "objetivo": "Establecer el método de trabajo seguro para el manejo de productos en la bodega de maduración, reduciendo los riesgos para la salud e integridad de los trabajadores.",
+  "epp": [
+   "Botas de seguridad blancas de goma, con punta de acero y suela antideslizante",
+   "Guantes de PVC o nitrilo (manejo de detergentes)",
+   "Chaqueta térmica"
+  ],
+  "pasos": [
+   "Revisión de barras ingresadas (identificación, fecha y N° de tina)",
+   "Subida de barras a repisas por orden de ingreso",
+   "Bajada de barras maduras y pesaje de canastillos",
+   "Registro y traslado a sala de transición",
+   "Piezas y chanco: volteo y cobertura vinílica / antihongo",
+   "Pegado de etiquetas y traslado a bodega de despacho"
+  ],
+  "brechas": [],
+  "riesgos": [
+   {
+    "riesgo": "Caída de altura",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Golpeado por",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Caída al mismo nivel",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Aprisionamiento",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Caída de altura al usar escalera y subir entre dos personas",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Sobreesfuerzo al subir y bajar barras (hasta 36 kg por bandeja)",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Exposición a frío en cámaras",
+    "nivel": "Tolerable"
+   }
+  ],
+  "pdf": "PTS L.S.I. 10 Bodega de Maduracion Revision 2026.pdf"
+ },
+ {
+  "codigo": "PTS-LSI-11",
+  "titulo": "Bodega de despacho",
+  "empresa": "Lácteos San Ignacio",
+  "revision": "2026",
+  "fecha": "23-11-2026",
+  "objetivo": "Establecer el método de trabajo seguro para el manejo de productos en la bodega de despacho, reduciendo los riesgos para la salud e integridad de los trabajadores.",
+  "epp": [
+   "Botas de seguridad blancas de goma, con punta de acero y suela antideslizante",
+   "Guantes de PVC o nitrilo (manejo de detergentes)",
+   "Chaqueta térmica"
+  ],
+  "pasos": [
+   "Recepción de producto terminado y revisión con guía",
+   "Ubicación por FIFO",
+   "Armado de pedidos",
+   "Film y ubicación para despacho",
+   "Guía y carga del camión",
+   "Recepción de devoluciones y mermas",
+   "Orden y limpieza"
+  ],
+  "brechas": [],
+  "riesgos": [
+   {
+    "riesgo": "Caída al mismo nivel",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Golpeado por",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Sobreesfuerzo",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Exposición a frío en cámaras",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Golpes y atrapamiento al operar transpaleta",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Atropello por tránsito de camión de carga",
+    "nivel": "Moderado"
+   }
+  ],
+  "pdf": "PTS L.S.I. 11 Bodega de Despacho Revision 2026.pdf"
+ },
+ {
+  "codigo": "PTS-LSI-12",
+  "titulo": "Uso y manejo de cuchillos",
+  "empresa": "Lácteos San Ignacio",
+  "revision": "2026",
+  "fecha": "23-11-2026",
+  "objetivo": "Usar y manejar los cuchillos de forma segura para evitar cortes, punzaciones y lesiones en manos y brazos.",
+  "epp": [
+   "Guantes anticorte (cuando dedos y manos quedan muy expuestos)"
+  ],
+  "pasos": [
+   "Antes de usar: revisar el cuchillo.",
+   "Cortar siempre en dirección contraria al cuerpo, sin dar tirones.",
+   "Sujetar firme el cuchillo y también la pieza.",
+   "Mirar siempre el punto de corte; si alguien te llama, detén el trabajo.",
+   "Usar el cuchillo solo para lo que fue hecho; no raspar con el filo.",
+   "Si cae, no intentar atraparlo.",
+   "Para pasarlo, dejarlo sobre la mesa más cercana.",
+   "Guardarlo en su estuche; al trasladarlo, punta abajo y filo hacia atrás, nunca en el bolsillo."
+  ],
+  "brechas": [],
+  "riesgos": [
+   {
+    "riesgo": "Laminar queso y abrir barras (objeto cortante)",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Laboratorio (cortopunzantes)",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Máquina panificadora: corte profundo o amputación",
+    "nivel": "Importante"
+   },
+   {
+    "riesgo": "Envasado de quesos maduros (cortadores)",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Mantequilla: envasar y almacenar (cortes)",
+    "nivel": "Tolerable"
+   }
+  ],
+  "pdf": "PTS L.S.I. 12 Uso y Manejo de Cuchillos Revision 2026.pdf"
+ },
+ {
+  "codigo": "PTS-LSI-13",
+  "titulo": "Elaboración de mantequilla",
+  "empresa": "Lácteos San Ignacio",
+  "revision": "2026",
+  "fecha": "23-11-2026",
+  "objetivo": "Establecer el método de trabajo seguro para elaborar y envasar mantequilla (potes, formato 1 kg y formato panificado), previniendo accidentes del trabajo y enfermedades profesionales.",
+  "epp": [
+   "Botas de seguridad blancas de goma, con punta de acero y suela antideslizante",
+   "Guantes de PVC o nitrilo (manejo de detergentes)",
+   "Antiparras de seguridad (lavado y preparación de químicos)",
+   "Guantes anticorte (cuchillas de la panificadora)",
+   "Chaqueta térmica (cámara de frío)"
+  ],
+  "pasos": [
+   "Traslado de crema a la sala de envasado",
+   "Vaciado de crema en la mantequillera (3 personas)",
+   "Cierre de barrera y batido",
+   "Drenaje de suero y lavado de la crema",
+   "Adición de sal y amasado",
+   "Envasado (potes, 1 kg, bolsa 5 kg)",
+   "Panificado y envasado en papel mantequilla",
+   "Packaging, encajado y traslado a despacho"
+  ],
+  "brechas": [],
+  "riesgos": [
+   {
+    "riesgo": "Sobreesfuerzo",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Golpeado por",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Caída al mismo nivel",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con electricidad",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Trabajo repetitivo",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Cortes",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con electricidad",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Atrapamiento de manos o ropa en rodillos, correas o engranajes",
+    "nivel": "Importante"
+   },
+   {
+    "riesgo": "Corte profundo o amputación al manipular cuchillas o partes cortantes",
+    "nivel": "Importante"
+   },
+   {
+    "riesgo": "Caída al mismo nivel por masa, derramada en el área",
+    "nivel": "Moderado"
+   }
+  ],
+  "pdf": "PTS L.S.I. 13 Elaboracion de Mantequilla Revision 2026.pdf"
+ },
+ {
+  "codigo": "PTS-LSI-14",
+  "titulo": "Operación de laminadora automática de queso",
+  "empresa": "Lácteos San Ignacio",
+  "revision": "2026",
+  "fecha": "23-11-2026",
+  "objetivo": "Establecer el método de trabajo seguro para operar la laminadora automática de queso, previniendo accidentes del trabajo y enfermedades profesionales.",
+  "epp": [
+   "Guante de malla anticorte (zona del cuchillo)",
+   "Guantes de PVC o nitrilo (aseo de la máquina)",
+   "Botas de seguridad blancas de goma con punta de acero",
+   "Antiparras y pechera (aseo)"
+  ],
+  "pasos": [
+   "Revisión previa del equipo (instalación, protecciones y parada de emergencia)",
+   "Desinfección y traslado de barras",
+   "Apertura del envase y antihongos",
+   "Carga de barras en la zona habilitada",
+   "Operación y supervisión desde posición segura",
+   "Retiro del producto laminado",
+   "Detención y desconexión",
+   "Aseo del equipo"
+  ],
+  "brechas": [],
+  "riesgos": [
+   {
+    "riesgo": "Contacto con objeto cortopunzantes",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Trabajo repetitivo",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Contacto con objeto cortante",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Contacto con electricidad",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Expuesto a postura forzada",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Sobreesfuerzo",
+    "nivel": "Tolerable"
+   },
+   {
+    "riesgo": "Atrapamiento",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Caída al mismo nivel",
+    "nivel": "Tolerable"
+   }
+  ],
+  "pdf": "PTS L.S.I. 14 Operacion de Laminadora Automatica de Queso Revision 2026.pdf"
+ },
+ {
+  "codigo": "PTS-LSI-15",
+  "titulo": "Operación de batidora de mantequilla",
+  "empresa": "Lácteos San Ignacio",
+  "revision": "2026",
+  "fecha": "23-11-2026",
+  "objetivo": "Establecer el método de trabajo seguro para operar la batidora de mantequilla de trompo cónico (Armetal, 1.600 litros, año 2024), previniendo accidentes del trabajo y enfermedades profesionales.",
+  "epp": [
+   "Botas de seguridad blancas de goma, con punta de acero y suela antideslizante",
+   "Guantes de PVC o nitrilo (manejo de detergentes)",
+   "Antiparras de seguridad (lavado y preparación de químicos)",
+   "Antiparras y pechera (lavado con detergentes)",
+   "Chaqueta térmica (cámara de frío)"
+  ],
+  "pasos": [
+   "Revisión previa del equipo",
+   "Traslado y carga de la crema",
+   "Cierre de la boca y de la barrera de seguridad",
+   "Selección de velocidad con la máquina detenida y arranque",
+   "Batido y control",
+   "Detención total y drenaje del suero",
+   "Lavado, salado y amasado",
+   "Descarga de la mantequilla",
+   "Lavado y desinfección del equipo"
+  ],
+  "brechas": [],
+  "riesgos": [
+   {
+    "riesgo": "Atrapamiento por el trompo en giro o por las palancas de marcha",
+    "nivel": "Importante"
+   },
+   {
+    "riesgo": "Golpes y atrapamiento en la caja de engranajes y la tapa de la boca",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Contacto con productos químicos de lavado",
+    "nivel": "Moderado"
+   },
+   {
+    "riesgo": "Caída por cable en el suelo o por la canaleta del desagüe",
+    "nivel": "Moderado"
+   }
+  ],
+  "pdf": "PTS L.S.I. 15 Operacion de Batidora de Mantequilla Revision 2026.pdf",
+  "charla": "Batidora De Mantequilla Charla Didactica.html"
+ }
+]

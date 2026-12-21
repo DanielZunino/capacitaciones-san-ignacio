@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Procedimientos de trabajo · Lácteos San Ignacio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#EEF2F6;color:#1F2937}
+header{background:#12357F;color:#fff;padding:16px 14px 14px;text-align:center}
+header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:14px;opacity:.9}
+.volver{display:inline-block;margin:10px 14px 0;color:#12357F;font-weight:bold;text-decoration:none;font-size:15px}
+.wrap{max-width:720px;margin:0 auto;padding:10px 12px 40px}
+#q{width:100%;padding:12px;border:2px solid #CBD5E1;border-radius:12px;font-size:16px;margin:8px 0 12px}
+.card{background:#fff;border-radius:16px;margin:0 0 12px;box-shadow:0 2px 8px rgba(0,0,0,.1);overflow:hidden;border-left:8px solid #12357F}
+.head{width:100%;display:flex;align-items:center;gap:10px;padding:14px;border:0;background:none;text-align:left;font-size:17px;font-weight:bold;color:#12357F;cursor:pointer}
+.num{flex:none;background:#12357F;color:#fff;border-radius:10px;min-width:38px;text-align:center;padding:6px 0;font-size:15px}
+.head small{display:block;font-weight:normal;color:#5A6472;font-size:13px;margin-top:2px}
+.arr{margin-left:auto;transition:transform .2s}.card.open .arr{transform:rotate(180deg)}
+.body{display:none;padding:0 14px 16px}.card.open .body{display:block}
+.obj{background:#E8F0FE;border-radius:10px;padding:10px 12px;font-size:15px;margin-bottom:12px}
+h3{margin:14px 0 6px;font-size:15px;color:#12357F}
+ul.epp{list-style:none;padding:0;margin:0}ul.epp li{background:#E8F5E9;border-radius:8px;padding:8px 10px;margin:0 0 6px;font-size:14px}
+ul.epp li:before{content:"🦺 "}
+ol.pasos{margin:0;padding:0;counter-reset:p;list-style:none}ol.pasos li{counter-increment:p;position:relative;padding:8px 8px 8px 42px;margin:0 0 6px;background:#F7F8FA;border-radius:8px;font-size:14px}
+ol.pasos li:before{content:counter(p);position:absolute;left:8px;top:7px;width:26px;height:26px;border-radius:50%;background:#12357F;color:#fff;text-align:center;line-height:26px;font-size:13px;font-weight:bold}
+.rs{display:flex;align-items:center;gap:8px;padding:7px 10px;margin:0 0 6px;border-radius:8px;font-size:14px}
+.rs b{flex:none;font-size:12px;border-radius:6px;padding:3px 8px;color:#fff}
+.Tolerable{background:#E8F5E9}.Tolerable b{background:#2E7D32}
+.Moderado{background:#FFF8E1}.Moderado b{background:#F9A825;color:#3B2A00}
+.Importante{background:#FFEBEE}.Importante b{background:#C62828}
+.botones{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.botones a{flex:1 1 140px;text-align:center;text-decoration:none;font-weight:bold;font-size:15px;padding:12px;border-radius:12px;background:#12357F;color:#fff}
+.botones a.alt{background:#F2B33D;color:#0B2457}
+.leyenda{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;margin:0 0 10px}.leyenda span{padding:3px 8px;border-radius:6px;color:#fff}
+</style></head><body>
+<header><h1>📋 Procedimientos de trabajo</h1><p>Lácteos San Ignacio · Planta Bulnes · Revisión 2026</p></header>
+<a class="volver" href="index.html">← Volver al portal</a>
+<div class="wrap">
+<input id="q" type="search" placeholder="Buscar procedimiento (ej: cuchillos, ricotta)">
+<div class="leyenda"><span style="background:#2E7D32">Tolerable</span><span style="background:#F9A825;color:#3B2A00">Moderado</span><span style="background:#C62828">Importante</span></div>
+<div id="lista">Cargando…</div></div>
+<script>
+const D='procedimientos/lacteos/';let datos=[];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function pintar(f){f=(f||'').toLowerCase();
+ document.getElementById('lista').innerHTML=datos.filter(x=>(x.titulo+' '+x.codigo).toLowerCase().includes(f)).map(x=>{
+  const n=x.codigo.replace('PTS-LSI-','');
+  const pdf=D+encodeURIComponent(x.pdf);
+  return `<div class="card"><button class="head"><span class="num">${n}</span><span>${esc(x.titulo)}<small>${x.pasos.length} pasos · ${x.riesgos.length} riesgos</small></span><span class="arr">▾</span></button>
+  <div class="body"><div class="obj">🎯 ${esc(x.objetivo)}</div>
+  <h3>Qué debes usar (EPP)</h3><ul class="epp">${x.epp.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>
+  <h3>Paso a paso</h3><ol class="pasos">${x.pasos.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>
+  <h3>Riesgos de la tarea</h3>${x.riesgos.map(r=>`<div class="rs ${r.nivel}"><b>${r.nivel}</b>${esc(r.riesgo)}</div>`).join('')}
+  <div class="botones"><a href="${pdf}" target="_blank" rel="noopener">📄 Ver PDF</a>${x.charla?`<a class="alt" href="${D}${encodeURIComponent('Charla Batidora de Mantequilla.html')}" target="_blank" rel="noopener">🎮 Charla didáctica</a>`:''}</div></div></div>`;}).join('')||'<p>No hay resultados.</p>';
+ document.querySelectorAll('.head').forEach(b=>b.onclick=()=>b.parentNode.classList.toggle('open'));}
+fetch(D+'datos.json').then(r=>r.json()).then(d=>{datos=d;pintar('');if(location.hash){const n=location.hash.slice(1);const c=[...document.querySelectorAll('.num')].find(e=>e.textContent===n);if(c){c.closest('.card').classList.add('open');c.scrollIntoView();}}}).catch(()=>{document.getElementById('lista').textContent='No se pudo cargar. Intenta de nuevo.';});
+document.getElementById('q').oninput=e=>pintar(e.target.value);
+</script></body></html>
