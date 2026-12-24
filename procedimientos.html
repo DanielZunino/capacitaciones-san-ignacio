@@ -39,15 +39,17 @@ ol.pasos li:before{content:counter(p);position:absolute;left:8px;top:7px;width:2
 <script>
 const D='procedimientos/lacteos/';let datos=[];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// cada riesgo una sola vez, con su nivel más alto
+const unicos=l=>{const o=['Tolerable','Moderado','Importante'],m=new Map();l.forEach(r=>{const k=r.riesgo.toLowerCase().replace(/caídas/g,'caída');const a=m.get(k);if(!a||o.indexOf(r.nivel)>o.indexOf(a.nivel))m.set(k,r)});return [...m.values()]};
 function pintar(f){f=(f||'').toLowerCase();
  document.getElementById('lista').innerHTML=datos.filter(x=>(x.titulo+' '+x.codigo).toLowerCase().includes(f)).map(x=>{
   const n=x.codigo.replace('PTS-LSI-','');
   const pdf=D+encodeURIComponent(x.pdf);
-  return `<div class="card"><button class="head"><span class="num">${n}</span><span>${esc(x.titulo)}<small>${x.pasos.length} pasos · ${x.riesgos.length} riesgos</small></span><span class="arr">▾</span></button>
+  return `<div class="card"><button class="head"><span class="num">${n}</span><span>${esc(x.titulo)}<small>${x.pasos.length} pasos · ${unicos(x.riesgos).length} riesgos</small></span><span class="arr">▾</span></button>
   <div class="body"><div class="obj">🎯 ${esc(x.objetivo)}</div>
   <h3>Qué debes usar (EPP)</h3><ul class="epp">${x.epp.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>
   <h3>Paso a paso</h3><ol class="pasos">${x.pasos.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>
-  <h3>Riesgos de la tarea</h3>${x.riesgos.map(r=>`<div class="rs ${r.nivel}"><b>${r.nivel}</b>${esc(r.riesgo)}</div>`).join('')}
+  <h3>Riesgos de la tarea</h3>${unicos(x.riesgos).map(r=>`<div class="rs ${r.nivel}"><b>${r.nivel}</b>${esc(r.riesgo)}</div>`).join('')}
   <div class="botones"><a href="${pdf}" target="_blank" rel="noopener">📄 Ver PDF</a>${x.charla?`<a class="alt" href="${D}${encodeURIComponent('Charla Batidora de Mantequilla.html')}" target="_blank" rel="noopener">🎮 Charla didáctica</a>`:''}</div></div></div>`;}).join('')||'<p>No hay resultados.</p>';
  document.querySelectorAll('.head').forEach(b=>b.onclick=()=>b.parentNode.classList.toggle('open'));}
 fetch(D+'datos.json').then(r=>r.json()).then(d=>{datos=d;pintar('');if(location.hash){const n=location.hash.slice(1);const c=[...document.querySelectorAll('.num')].find(e=>e.textContent===n);if(c){c.closest('.card').classList.add('open');c.scrollIntoView();}}}).catch(()=>{document.getElementById('lista').textContent='No se pudo cargar. Intenta de nuevo.';});

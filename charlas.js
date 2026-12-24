@@ -324,7 +324,7 @@ window.SI_IND_TRANSV = {
     if (e === 'lacteos') {
       let g = bg() + `<rect x="6" y="14" width="308" height="70" fill="#8D6E63"/><rect x="6" y="80" width="308" height="6" fill="#5D4037"/>`;
       const cols = ['#1565C0', '#2E7D32', '#C62828', '#6A1B9A', '#EF6C00', '#00838F'];
-      for (let i = 0; i < 12; i++) { const x = 12 + i * 25.2; g += `<rect x="${f1(x)}" y="18" width="22" height="62" rx="2" fill="${cols[i % 6]}"/><text x="${f1(x + 15)}" y="74" font-size="11" font-weight="bold" fill="#fff" font-family="Arial" transform="rotate(-90 ${f1(x + 15)} 74)">COD-${String(i + 1).padStart(2, '0')}</text>`; }
+      for (let i = 0; i < 12; i++) { const x = 12 + i * 25.2; g += `<rect x="${f1(x)}" y="18" width="22" height="62" rx="2" fill="${cols[i % 6]}"/><text x="${f1(x + 15)}" y="74" font-size="11" font-weight="bold" fill="#fff" font-family="Arial" transform="rotate(-90 ${f1(x + 15)} 74)">PTS ${String(i + 1).padStart(2, '0')}</text>`; }
       g += W(100, 178, { pose: 'point' }) + papel(118, 104, 34, 40, '', '#1565C0') + W(180, 178, { flip: true }) + mesa(222, 178, 90, 44, '#CFD8DC') + queso(234, 134) + queso(262, 134);
       if (!q) g += lab(268, 106, 'Procedimiento', '#1565C0');
       return sv(g);
@@ -536,7 +536,7 @@ window.SI_IND_TRANSV = {
     // 18
     { s: 'pts',
       t: 'Procedimientos de trabajo seguro',
-      x: { L: 'Cada tarea tiene su <b>procedimiento de trabajo seguro</b> (COD-01 a COD-12): laboratorio, elaboración de queso fresco y maduro, envasado de queso fresco, ricotta, laminado de queso, envasado de ricotta, leche en botella, lavado de moldes, bodega de maduración, bodega de despacho y uso y manejo de cuchillos. Tu jefatura te explica los de tu puesto. <b>Nunca</b> operes un equipo sin capacitación ni autorización.',
+      x: { L: 'Cada tarea tiene su <b>procedimiento de trabajo seguro</b> (PTS L.S.I. 01 a 15, Revisión 2026): laboratorio, queso fresco, quesos maduros, envasado de queso fresco, ricotta, laminado manual, envasado de ricotta, lavado de moldes, bodega de maduración, bodega de despacho, cuchillos, mantequilla, laminadora automática y batidora de mantequilla. Tu jefatura te explica los de tu puesto. <b>Nunca</b> operes un equipo sin capacitación ni autorización.',
         X: 'Cada labor tiene su <b>procedimiento de trabajo seguro</b>: los pasos para hacerla sin accidentes. Tu jefatura te <b>entrega y explica</b> los de tu labor.<ul><li>Síguelos siempre, sin saltarte pasos.</li><li><b>Nunca</b> operes la calibradora, la zunchadora o la grúa horquilla sin capacitación ni autorización.</li><li>Para destrabar, limpiar o ajustar: detén y bloquea la máquina con su bloqueo propio.</li></ul>',
         A: 'Cada labor tiene su <b>procedimiento de trabajo seguro</b>: los pasos para hacerla sin accidentes. Tu jefatura te <b>entrega y explica</b> los de tu labor.<ul><li>Síguelos siempre, sin saltarte pasos.</li><li><b>Nunca</b> operes el tractor, la motosierra o la pulverizadora sin capacitación ni autorización.</li><li>Para destrabar, limpiar o ajustar un equipo: desconecta la TDF, detén el motor, saca la llave y bloquéalo con su bloqueo propio.</li></ul>',
         I: 'Cada labor tiene su <b>procedimiento de trabajo seguro</b>: los pasos para hacerla sin accidentes. Tu jefatura te <b>entrega y explica</b> los de tu labor.<ul><li>Síguelos siempre, sin saltarte pasos.</li><li><b>Nunca</b> manejes un vehículo de la empresa ni operes equipos sin capacitación ni autorización.</li><li>En las visitas, sigue las reglas del área.</li></ul>' },

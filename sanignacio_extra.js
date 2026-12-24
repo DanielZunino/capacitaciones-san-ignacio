@@ -29,6 +29,7 @@
   const SI_SECS = [
     { id: 'todos', t: 'Para todos', ic: '⭐', c: '#1B4F8A', d: 'Lo que todo el equipo debe saber', emp: ORDEN_EMP },
     { id: 'lacteos', t: 'Planta de quesos', ic: '🧀', c: '#0277BD', d: 'Higiene, máquinas, cortes, calor, químicos y despacho', emp: ['lacteos'] },
+    { id: 'pts', t: 'Procedimientos de trabajo', ic: '📋', c: '#12357F', d: 'Los 14 procedimientos de la planta, con su prueba y diploma', emp: ['lacteos'] },
     { id: 'packing', t: 'Packing de cerezas', ic: '🍒', c: '#AD1457', d: 'Líneas, hidrocooler, embalaje, pallets y temporada', emp: ['agroex'] },
     { id: 'campo', t: 'Labores de campo', ic: '🌳', c: '#2E7D32', d: 'Cosecha, poda, huerto, abejas y traslados', emp: ['agricola'] },
     { id: 'aplicacion', t: 'Aplicación de agroquímicos', ic: '🧪', c: '#6A1B9A', d: 'Preparación, aplicación, reingreso e intoxicaciones', emp: ['agricola'] },
@@ -55,12 +56,11 @@
     psico: 'Protocolo de Vigilancia de Riesgos Psicosociales en el Trabajo (cuestionario CEAL-SM/SUSESO), MINSAL.',
     res156: 'Circular SUSESO (Res. Ex. 156): procedimiento ante accidentes graves y fatales.',
     l18290: 'Ley 18.290 de Tránsito: licencias de conducir y normas de circulación.',
-    ds40: 'DS 40/1969 MINTRAB: reglamento sobre prevención de riesgos profesionales; deber de informar los riesgos.',
     dec158: 'DS 158/2014 y Res. 2.196 SAG: uso de plaguicidas, periodo de carencia y de reingreso.'
   };
   const NORMAS_SI = {
-    induccion: [N.ds44, N.l16744, N.ds40, N.ds594],
-    autocuidado: [N.l16744, N.ds44], peligros: [N.ds44, N.ds40], epp: [N.l16744, N.ds594], orden: [N.ds594], cargas: [N.l20949, N.ds594],
+    induccion: [N.ds44, N.l16744, N.ds594],
+    autocuidado: [N.l16744, N.ds44], peligros: [N.ds44], epp: [N.l16744, N.ds594], orden: [N.ds594], cargas: [N.l20949, N.ds594],
     accidente: [N.l16744, N.res156], incendios: [N.ds594], trayecto: [N.l16744, N.l18290], emergencias: [N.ds594, N.ds44], senaletica: [N.ds594],
     uv: [N.l20096], calor: [N.ds594], enfermedades: [N.l16744, N.ds594], hanta: [N.ds594], psicosocial: [N.psico, N.ds44], karin: [N.l21643], iluminacion: [N.ds594],
     higiene: [N.ds594], maquinas: [N.ds594, N.ds44], cortes: [N.ds594], pisos: [N.ds594], calor_vapor: [N.ds594], quimicos: [N.ds57, N.ds594], aire_comprimido: [N.ds594],
@@ -70,6 +70,7 @@
     ag_cosecha: [N.ds594], ag_poda: [N.ds594], ag_terreno: [N.ds594], ag_abejas: [N.ds594], ag_transporte: [N.l18290, N.ds594],
     ag_aplicacion: [N.ds57, N.dec158, N.ds594], ag_reingreso: [N.dec158, N.ds57], ag_tractor: [N.ds594, N.l18290], ag_tdf: [N.ds594],
     herramientas: [N.ds594], altura: [N.ds594], grua_operacion: [N.l18290, N.ds594], horquilla_checklist: [N.ds594], camion_conduccion: [N.l18290], vehiculo_menor: [N.l18290],
+    ...Object.fromEntries(['01','02','03','04','05','06','07','09','10','11','12','13','14','15'].map(n => ['pts_lsi_' + n, [N.ds44, N.l16744, N.ds594]])),
     pvd: [N.ds594, N.tmert], oficina: [N.ds594], visitas_terreno: [N.ds44, N.ds594]
   };
 
@@ -101,7 +102,7 @@
     // plan personal: primero lo crítico de cada sección
     try {
       PLAN_CFG.ordenSec = secs.map(s => s.id);
-      PLAN_CFG.critico = { lacteos: ['higiene', 'maquinas', 'cortes', 'pisos', 'calor_vapor', 'quimicos'], packing: ['pk_lineas', 'pk_recepcion', 'pk_pisos', 'pk_embalaje', 'pk_hidro'],
+      PLAN_CFG.critico = { pts: ['pts_lsi_12'], lacteos: ['higiene', 'maquinas', 'cortes', 'pisos', 'calor_vapor', 'quimicos'], packing: ['pk_lineas', 'pk_recepcion', 'pk_pisos', 'pk_embalaje', 'pk_hidro'],
         campo: ['ag_cosecha', 'ag_poda', 'ag_terreno', 'ag_abejas'], aplicacion: ['ag_aplicacion', 'ag_reingreso'], tractor: ['ag_tractor', 'ag_tdf'], frio: ['camaras_frio'],
         mantencion: ['herramientas', 'altura'], grua: ['grua_operacion', 'horquilla_checklist'], conductores: ['camion_conduccion', 'vehiculo_menor'], admin: ['pvd', 'oficina', 'visitas_terreno'] };
       PLAN_CFG.base = ['peligros', 'accidente', 'epp', 'cargas', 'trayecto', 'emergencias', 'senaletica', 'karin', 'psicosocial', 'enfermedades', 'hanta', 'iluminacion'];

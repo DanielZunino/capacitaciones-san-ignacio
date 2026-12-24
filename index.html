@@ -5601,7 +5601,7 @@ const DS44 = {
         {s:'report', t:'Qué cubre', x:'Accidentes del trabajo, accidentes de trayecto y enfermedades profesionales. Entrega <b>prestaciones médicas gratuitas</b> y <b>prestaciones económicas</b>: subsidio, indemnización o pensión según el caso.', k:'La atención por un accidente laboral no la pagas tú.'},
         {s:'rightToKnow', t:'Obligaciones del empleador', x:'Tomar todas las medidas necesarias para proteger eficazmente la vida y salud de los trabajadores (Código del Trabajo, art. 184), <b>informar los riesgos</b>, entregar EPP sin costo y <b>capacitar</b>.', k:'La prevención es una obligación legal de la empresa.'},
         {s:'duties', t:'Obligaciones de la persona trabajadora', x:'Cumplir el Reglamento Interno de Orden, Higiene y Seguridad, usar el EPP, respetar los procedimientos, <b>avisar peligros y accidentes</b> y participar en las capacitaciones.', k:'La seguridad se construye entre todos.'},
-        {s:'ds44', t:'El DS 44 y la gestión preventiva', x:'El <b>DS 44</b> (vigente desde el 1 de febrero de 2025, reemplazó a los DS 40 y 54) obliga a gestionar los riesgos: identificarlos en la <b>MIPER</b>, planificar un programa de trabajo preventivo, informar y capacitar.', k:'Identificar, evaluar, controlar, informar y capacitar.'},
+        {s:'ds44', t:'El DS 44 y la gestión preventiva', x:'El <b>DS 44</b> (vigente desde el 1 de febrero de 2025, reemplazó a los reglamentos anteriores) obliga a gestionar los riesgos: identificarlos en la <b>MIPER</b>, planificar un programa de trabajo preventivo, informar y capacitar.', k:'Identificar, evaluar, controlar, informar y capacitar.'},
         {s:'cphs', t:'Comité Paritario y Delegado', x:'En empresas con <b>más de 25 trabajadores</b> se constituye un Comité Paritario de Higiene y Seguridad. En las de <b>10 a 25</b> sin comité, se elige un <b>Delegado de Seguridad y Salud en el Trabajo</b>.', k:'Los trabajadores también participan en la prevención.'},
         {s:'helpMate', t:'Si ocurre un accidente', x:'Avisar de inmediato a la jefatura. La empresa debe presentar la <b>DIAT</b> (Denuncia Individual de Accidente del Trabajo) en el organismo administrador (mutualidad o ISL); si no lo hace, la puede presentar el propio trabajador. Las enfermedades se denuncian con la <b>DIEP</b>.', k:'Avisar a tiempo protege tus derechos.'}
       ],
@@ -5610,7 +5610,7 @@ const DS44 = {
         {q:'¿Qué cubre el seguro de la Ley 16.744?', s:'law', o:['Accidentes del trabajo, de trayecto y enfermedades profesionales','Solo enfermedades comunes','Solo accidentes fuera del trabajo'], a:0, w:'Esos son los tres riesgos cubiertos.'},
         {q:'¿Quién financia el seguro de la Ley 16.744?', s:'law', o:['El empleador','El trabajador','Nadie'], a:0, w:'El empleador paga la cotización.'},
         {q:'Según el Código del Trabajo, ¿quién debe tomar las medidas para proteger la vida y salud de los trabajadores?', s:'rightToKnow', o:['El empleador','Solo la mutualidad','El trabajador por su cuenta'], a:0, w:'Art. 184 del Código del Trabajo.'},
-        {q:'¿Desde cuándo rige el DS 44?', s:'ds44', o:['1 de febrero de 2025','1 de enero de 2000','No rige'], a:0, w:'Reemplazó a los DS 40 y 54.'},
+        {q:'¿Desde cuándo rige el DS 44?', s:'ds44', o:['1 de febrero de 2025','1 de enero de 2000','No rige'], a:0, w:'Reemplazó a los reglamentos anteriores.'},
         {q:'¿En qué empresas es obligatorio el Comité Paritario?', s:'cphs', o:['Con más de 25 trabajadores','Con más de 500','En ninguna'], a:0, w:'Sobre 25 trabajadores.'},
         {q:'¿Cómo se llama la denuncia de un accidente del trabajo?', s:'helpMate', o:['DIAT','RUT','SII'], a:0, w:'Denuncia Individual de Accidente del Trabajo.'}
       ]},
@@ -5850,6 +5850,7 @@ const DUR_DEF = 60; // minutos de la sesión presencial con el relator (se puede
 // Duración que dice el diploma (criterio DS 44, 16-11-2026): IRL 3 h · EPP 1 h · temas con procedimiento 1 h · temas generales 30 min. Módulos DS 44 con su propia duración.
 const DUR_TEMA = (id, title) => { const k = (String(id || '') + ' ' + String(title || '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   if (/^induccion|\birl\b/.test(k)) return 180;
+  if (/^pts_/.test(k)) return 60;
   if (/^epp\b|proteccion personal/.test(k)) return 60;
   if (/horquilla|maquin|quimic|herramient|altura|andamio|excavac|zanja|electric|caliente|soldad|izaje|grua|camion|conduc|vehicul|tractor|aplicac|agroquim|confinad|motosierra|camara|bloqueo|caldera/.test(k)) return 60;
   return 30; };
@@ -7918,8 +7919,9 @@ window.MARCA = { nombre: 'San Ignacio', c1: '#12357F', c2: '#FFC20E', fuente: 'G
 </script>
 <script src="mejoras_comunes.js?v=1211b"></script>
 <script src="si_base.js?v=1"></script>
-<script src="charlas.js?v=1"></script>
-<script src="sanignacio_extra.js?v=1"></script>
+<script src="charlas.js?v=2"></script>
+<script src="pts_lacteos.js?v=1"></script>
+<script src="sanignacio_extra.js?v=2"></script>
 <script src="procedimientos.js?v=1"></script>
 <script>
 /* ===== Firma natural (13-11-2026): trazo suave como lápiz real, grosor según la velocidad, sin deformar al guardarla ===== */
