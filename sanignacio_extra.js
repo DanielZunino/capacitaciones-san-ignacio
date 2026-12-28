@@ -184,6 +184,7 @@
   const empSesion = () => { try { return empDe(RUTA && RUTA.persona); } catch (e) { return ''; } };
   const R0 = renderHome;
   renderHome = function () {
+    if (window.__siDatos) window.__siDatos();
     const e = window.__siVista ? window.__siVista() : empSesion();
     if (e) construir(e); else { if (!TOPICS.length || EMP_HECHA !== 'lacteos') construir('lacteos'); marcaGrupo(); }
     return R0.apply(this, arguments);
@@ -270,9 +271,11 @@
   const esRevisor = () => { try { if (!RUTA || !RUTA.persona) return false; if (REV_RUT.indexOf(rkR(RUTA.rut)) >= 0) return true; const n = sinT(RUTA.persona.nombre); return REV_NOM.some(r => r.test(n)); } catch (e) { return false; } };
   window.siEsRevisor = esRevisor;
   // Trabajadores que son de DOS empresas: eligen arriba la empresa y hacen las charlas de cada una (solo las suyas).
+  // Datos de su inscripción en Lácteos (28-12-2026): son los que van en los documentos de Lácteos
+  const LSI = { empresa: 'Lácteos San Ignacio S.A.', sucursal: 'Planta Bulnes', cargo: 'Operario de Planta' };
   const DOBLES = [
-    { nom: [/VILLABLANCA/, /MANUEL/], emps: ['agroex', 'lacteos'] },
-    { nom: [/ISAAC/, /\bPINO\b/], emps: ['agroex', 'lacteos'] }
+    { nom: [/VILLABLANCA/, /MANUEL/], emps: ['agroex', 'lacteos'], datos: { lacteos: LSI } },
+    { nom: [/ISAAC/, /\bPINO\b/], emps: ['agroex', 'lacteos'], datos: { lacteos: LSI } }
   ];
   const doble = () => { try { if (!RUTA || !RUTA.persona) return null; const n = sinT(RUTA.persona.nombre); return DOBLES.find(d => d.nom.every(r => r.test(n))) || null; } catch (e) { return null; } };
   // empresas que la persona puede elegir
@@ -285,6 +288,13 @@
     document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target && (ev.target.id === 'rutHome' || ev.target.id === 'claveHome')) bR(); }, true); } catch (e) {}
   const empVista = () => { const e = empSesion(); return puedeVer(VER) ? VER : e; };
   window.__siVista = empVista;
+  // Los documentos llevan empresa, sucursal y cargo de la inscripción de la empresa de la charla (no los de la otra)
+  const ponerDatos = p => { if (!p) return; const d = doble();
+    if (!p.__orig) { if (!d) return; p.__orig = { empresa: p.empresa, sucursal: p.sucursal, cargo: p.cargo }; if (!p.emp) p.emp = empDeNombre(p.empresa); }
+    Object.assign(p, (d && d.datos && d.datos[empVista()]) || p.__orig); };
+  const aplicarDatos = () => { try { ponerDatos(RUTA && RUTA.persona); if (st.persona && RUTA && st.persona !== RUTA.persona) ponerDatos(st.persona); } catch (e) {} };
+  window.__siDatos = aplicarDatos;
+  try { const SQ = startQuiz; startQuiz = function () { aplicarDatos(); return SQ.apply(this, arguments); }; } catch (e) {}
   const barraRevisor = () => {
     const old = document.getElementById('siRev'); if (old) old.remove();
     if (!misEmps().length) return;
