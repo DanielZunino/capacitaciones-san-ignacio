@@ -271,7 +271,7 @@
   window.siEsRevisor = esRevisor;
   // Trabajadores que son de DOS empresas: eligen arriba la empresa y hacen las charlas de cada una (solo las suyas).
   const DOBLES = [
-    { nom: [/VILLABLANCA/, /ELIAN|MANUEL/], emps: ['agroex', 'lacteos'] },
+    { nom: [/VILLABLANCA/, /MANUEL/], emps: ['agroex', 'lacteos'] },
     { nom: [/ISAAC/, /\bPINO\b/], emps: ['agroex', 'lacteos'] }
   ];
   const doble = () => { try { if (!RUTA || !RUTA.persona) return null; const n = sinT(RUTA.persona.nombre); return DOBLES.find(d => d.nom.every(r => r.test(n))) || null; } catch (e) { return null; } };
