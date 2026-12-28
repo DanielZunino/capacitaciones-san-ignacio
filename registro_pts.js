@@ -25,7 +25,7 @@
     const p = (typeof RUTA !== 'undefined' && RUTA && RUTA.persona) || {}, ind = typeof RUTA !== 'undefined' && RUTA && RUTA.aprob && RUTA.aprob.induccion;
     const relator = d.dirige || 'Daniel Zunino Urrutia';
     texto(d.nombre, 137, 438, 160); texto(d.rut, 400, 438, 160);
-    texto([p.cargo, p.sucursal].filter(Boolean).join(' · '), 137, 462, 160); texto(fechaCL(st.date || new Date()), 400, 462, 160);
+    texto(p.emp && p.emp !== 'lacteos' && /VILLABLANCA|\bPINO\b/i.test(d.nombre) ? 'Operario de Planta · Planta Bulnes' : [p.cargo, p.sucursal].filter(Boolean).join(' · '), 137, 462, 160); texto(fechaCL(st.date || new Date()), 400, 462, 160);
     texto(ind ? ind.fecha : '', 137, 487, 160); texto(relator, 400, 487, 160);
     await firma(_sig.toDataURL('image/png'), 60, 538, 220, 36);
     if (/ZUNINO/i.test(relator)) await firma(FIRMA_RELATOR, 322, 538, 220, 36);
