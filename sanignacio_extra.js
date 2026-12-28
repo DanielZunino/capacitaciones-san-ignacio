@@ -269,23 +269,32 @@
   const rkR = r => String(r || '').replace(/[^0-9kK]/g, '').toUpperCase();
   const esRevisor = () => { try { if (!RUTA || !RUTA.persona) return false; if (REV_RUT.indexOf(rkR(RUTA.rut)) >= 0) return true; const n = sinT(RUTA.persona.nombre); return REV_NOM.some(r => r.test(n)); } catch (e) { return false; } };
   window.siEsRevisor = esRevisor;
+  // Trabajadores que son de DOS empresas: eligen arriba la empresa y hacen las charlas de cada una (solo las suyas).
+  const DOBLES = [
+    { nom: [/VILLABLANCA/, /ELIAN|MANUEL/], emps: ['agroex', 'lacteos'] },
+    { nom: [/ISAAC/, /\bPINO\b/], emps: ['agroex', 'lacteos'] }
+  ];
+  const doble = () => { try { if (!RUTA || !RUTA.persona) return null; const n = sinT(RUTA.persona.nombre); return DOBLES.find(d => d.nom.every(r => r.test(n))) || null; } catch (e) { return null; } };
+  // empresas que la persona puede elegir
+  const misEmps = () => { if (esRevisor()) return ORDEN_EMP; const d = doble(); if (!d) return []; const m = empSesion(); return ORDEN_EMP.filter(k => d.emps.indexOf(k) >= 0 || k === m); };
+  const puedeVer = k => !!EMPRESAS[k] && misEmps().indexOf(k) >= 0;
   let VER = ''; try { VER = localStorage.getItem('sanig_cap_ver') || ''; } catch (e) {}
   // cada vez que alguien ingresa con su RUT, parte viendo su propia empresa
   try { const bR = () => { VER = ''; try { localStorage.removeItem('sanig_cap_ver'); } catch (e) {} };
     document.addEventListener('click', ev => { if (ev.target && (ev.target.id === 'bRuta' || ev.target.id === 'bNoSoy')) bR(); }, true);
     document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target && (ev.target.id === 'rutHome' || ev.target.id === 'claveHome')) bR(); }, true); } catch (e) {}
-  const empVista = () => { const e = empSesion(); return esRevisor() && EMPRESAS[VER] ? VER : e; };
+  const empVista = () => { const e = empSesion(); return puedeVer(VER) ? VER : e; };
   window.__siVista = empVista;
   const barraRevisor = () => {
     const old = document.getElementById('siRev'); if (old) old.remove();
-    if (!esRevisor()) return;
-    const v = empVista(), mia = empSesion(), E = EMPRESAS[v] || EMPRESAS.lacteos, sec = document.getElementById('secciones'); if (!sec) return;
+    if (!misEmps().length) return;
+    const rev = esRevisor(), v = empVista(), mia = empSesion(), E = EMPRESAS[v] || EMPRESAS.lacteos, sec = document.getElementById('secciones'); if (!sec) return;
     const d = document.createElement('div'); d.id = 'siRev';
-    d.innerHTML = `<div class="srT">👁️ MODO REVISIÓN · GRUPO SAN IGNACIO</div>
-      <div class="srM">Según tu inscripción, <b>te corresponden las charlas de ${(EMPRESAS[mia] || E).n}</b></div>
-      <div class="srS">Además, como revisor, puedes ver las charlas de las otras empresas. Toca una empresa:</div>
-      <div class="srB">${ORDEN_EMP.map(k => { const X = EMPRESAS[k]; return `<button data-e="${k}" class="${k === v ? 'on' : ''}" style="--ec:${X.c1}">${X.logo ? `<img alt="" src="${X.logo}">` : '<span class="srI">INVERSIONES</span>'}<b>${X.corto}</b>${k === mia ? '<i class="srTu">TU EMPRESA</i>' : ''}</button>`; }).join('')}</div>
-      <div class="srV" style="background:${E.c1}">${v === mia ? `Estás viendo las charlas de <b>tu empresa</b>: ${E.n}` : `Estás revisando las charlas de <b>${E.n}</b> (no es tu empresa)`}</div>`;
+    d.innerHTML = `<div class="srT">${rev ? '👁️ MODO REVISIÓN · GRUPO SAN IGNACIO' : '🏭 PERTENECES A DOS EMPRESAS'}</div>
+      <div class="srM">${rev ? `Según tu inscripción, <b>te corresponden las charlas de ${(EMPRESAS[mia] || E).n}</b>` : '<b>Debes hacer las charlas de cada una de tus empresas</b>'}</div>
+      <div class="srS">${rev ? 'Además, como revisor, puedes ver las charlas de las otras empresas. Toca una empresa:' : 'Toca la empresa cuya charla vas a hacer:'}</div>
+      <div class="srB">${misEmps().map(k => { const X = EMPRESAS[k]; return `<button data-e="${k}" class="${k === v ? 'on' : ''}" style="--ec:${X.c1}">${X.logo ? `<img alt="" src="${X.logo}">` : '<span class="srI">INVERSIONES</span>'}<b>${X.corto}</b>${rev && k === mia ? '<i class="srTu">TU EMPRESA</i>' : ''}</button>`; }).join('')}</div>
+      <div class="srV" style="background:${E.c1}">${!rev ? `Estás en las charlas de <b>${E.n}</b>` : v === mia ? `Estás viendo las charlas de <b>tu empresa</b>: ${E.n}` : `Estás revisando las charlas de <b>${E.n}</b> (no es tu empresa)`}</div>`;
     sec.parentNode.insertBefore(d, sec);
     d.querySelectorAll('button').forEach(b => b.onclick = () => {
       const y = window.scrollY; VER = b.dataset.e; try { localStorage.setItem('sanig_cap_ver', VER); } catch (e) {}
@@ -294,14 +303,14 @@
   };
   // Inducción de OTRA empresa (revisores): es un curso aparte. Su título lleva el nombre de la empresa (así queda en el registro)
   // y se muestra aprobada solo si el revisor aprobó ESA inducción, no la de su propia empresa.
-  const otraEmp = () => { if (!esRevisor()) return ''; const v = empVista(), m = empSesion(); return v && m && v !== m ? v : ''; };
+  const otraEmp = () => { if (!misEmps().length) return ''; const v = empVista(), m = empSesion(); return v && m && v !== m ? v : ''; };
   const indDe = k => { const E = EMPRESAS[k]; if (!E) return null; const H = ((RUTA && RUTA.hist) || []).filter(h => h.id === 'induccion' && sinT(h.t).indexOf(sinT(E.corto)) >= 0);
     if (!H.length) return null; const h = H[0], n = parseFloat(String(h.n).replace(',', '.')); return { tema_id: 'induccion', n, nota: h.n, fecha: h.f, codigo: h.c }; };
   // la PROPIA del revisor: un registro de inducción que no lleve el nombre de otra empresa
   const indPropia = m => { const otras = Object.keys(EMPRESAS).filter(k => k !== m).map(k => sinT(EMPRESAS[k].corto));
     const H = ((RUTA && RUTA.hist) || []).filter(h => h.id === 'induccion' && !otras.some(o => sinT(h.t).indexOf(o) >= 0));
     if (!H.length) return null; const h = H[0], n = parseFloat(String(h.n).replace(',', '.')); return { tema_id: 'induccion', n, nota: h.n, fecha: h.f, codigo: h.c }; };
-  const indVista = () => { if (!esRevisor()) return undefined; const o = otraEmp(); if (o) return indDe(o); const m = empSesion(); return m ? indPropia(m) : undefined; };
+  const indVista = () => { if (!misEmps().length) return undefined; const o = otraEmp(); if (o) return indDe(o); const m = empSesion(); return m ? indPropia(m) : undefined; };
   window.__siAjInd = e => { const t = TOPICS.find(x => x.id === 'induccion'); if (!t) return; if (t.__t0 === undefined) t.__t0 = t.title;
     const o = otraEmp(); t.title = o && o === e ? t.__t0 + ' · ' + EMPRESAS[e].corto : t.__t0; };
   const R1 = renderHome;
@@ -309,7 +318,7 @@
     let real = null;
     try { const ap = indVista(); if (ap !== undefined && RUTA && RUTA.aprob) { real = RUTA.aprob; const vis = Object.assign({}, real); if (ap) vis.induccion = ap; else delete vis.induccion; RUTA.aprob = vis; } } catch (e) {}
     let r; try { r = R1.apply(this, arguments); } finally { if (real) RUTA.aprob = real; }
-    try { if (real && otraEmp()) { const z = document.getElementById('ruta'); if (z) z.querySelectorAll('*').forEach(el => { if (el.childNodes.length === 1 && el.firstChild.nodeType === 3 && /Sin ella no puedes hacer charlas/.test(el.textContent))
+    try { if (real && otraEmp() && esRevisor()) { const z = document.getElementById('ruta'); if (z) z.querySelectorAll('*').forEach(el => { if (el.childNodes.length === 1 && el.firstChild.nodeType === 3 && /Sin ella no puedes hacer charlas/.test(el.textContent))
       el.textContent = 'Inducción de esta empresa, pendiente. Como revisor igual puedes ver sus charlas.'; }); } } catch (e) {}
     try { window.__siAjInd(EMP_HECHA); } catch (e) {}
     try { barraRevisor(); } catch (e) {}
@@ -321,8 +330,8 @@
     indInfo = function () { try { const ap = indVista(); if (ap !== undefined) { if (!ap) return { ok: false }; const vence = venceInduccion(ap.fecha), now = Date.now();
       return { ok: vence > now, vence, renovar: vence - now < 30 * 864e5, nota: ap.nota }; } } catch (e) {} return II.apply(this, arguments); }; }
   // en cada charla, el revisor ve a qué empresa corresponde
-  if (typeof startLearn === 'function') { const SL = startLearn; startLearn = function () { const r = SL.apply(this, arguments); try { if (esRevisor() && EMPRESAS[EMP_HECHA]) { const t = document.getElementById('lTag'); if (t && t.textContent.indexOf(EMPRESAS[EMP_HECHA].corto.toUpperCase()) < 0) t.textContent = EMPRESAS[EMP_HECHA].corto.toUpperCase() + ' · ' + t.textContent; } } catch (e) {} return r; }; }
-  if (typeof pickTopic === 'function') { const PT = pickTopic; pickTopic = function () { const r = PT.apply(this, arguments); try { if (esRevisor() && EMPRESAS[EMP_HECHA]) { const t = document.getElementById('dTag'); if (t && t.textContent.trim() && t.textContent.indexOf(' · ') < 0) t.textContent = EMPRESAS[EMP_HECHA].corto.toUpperCase() + ' · ' + t.textContent; } } catch (e) {} return r; }; }
+  if (typeof startLearn === 'function') { const SL = startLearn; startLearn = function () { const r = SL.apply(this, arguments); try { if (misEmps().length && EMPRESAS[EMP_HECHA]) { const t = document.getElementById('lTag'); if (t && t.textContent.indexOf(EMPRESAS[EMP_HECHA].corto.toUpperCase()) < 0) t.textContent = EMPRESAS[EMP_HECHA].corto.toUpperCase() + ' · ' + t.textContent; } } catch (e) {} return r; }; }
+  if (typeof pickTopic === 'function') { const PT = pickTopic; pickTopic = function () { const r = PT.apply(this, arguments); try { if (misEmps().length && EMPRESAS[EMP_HECHA]) { const t = document.getElementById('dTag'); if (t && t.textContent.trim() && t.textContent.indexOf(' · ') < 0) t.textContent = EMPRESAS[EMP_HECHA].corto.toUpperCase() + ' · ' + t.textContent; } } catch (e) {} return r; }; }
   const cssR = document.createElement('style');
   cssR.textContent = `#siRev{background:#fff;border-radius:16px;padding:14px;margin:0 0 14px;box-shadow:0 4px 14px rgba(0,0,0,.18);color:#1F2937}
 #siRev .srT{font-weight:bold;font-size:13px;letter-spacing:1px;color:#12357F}#siRev .srM{font-size:15px;margin:6px 0 2px;color:#1F2937;background:#FFF6DA;border-left:5px solid #F2B33D;border-radius:8px;padding:8px 10px}
@@ -672,7 +681,7 @@
   try {
     const g = JSON.parse(localStorage.getItem('sanig_cap_ruta') || 'null');
     const e = (RUTA && RUTA.persona && empDe(RUTA.persona)) || (g && g.persona && empDe(g.persona)) || '';
-    if (e) construir(esRevisor() && EMPRESAS[VER] ? VER : e); else { construir('lacteos'); marcaGrupo(); }
+    if (e) construir(puedeVer(VER) ? VER : e); else { construir('lacteos'); marcaGrupo(); }
     if (typeof renderHome === 'function' && document.getElementById('secciones')) renderHome();
   } catch (e) { try { construir('lacteos'); marcaGrupo(); } catch (e2) {} }
 })();
