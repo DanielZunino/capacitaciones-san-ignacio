@@ -28,9 +28,9 @@
     texto(p.emp && p.emp !== 'lacteos' && /VILLABLANCA|\bPINO\b/i.test(d.nombre) ? 'Operario de Planta · Planta Bulnes' : [p.cargo, p.sucursal].filter(Boolean).join(' · '), 137, 462, 160); texto(fechaCL(st.date || new Date()), 400, 462, 160);
     texto(ind ? ind.fecha : '', 137, 487, 160); texto(relator, 400, 487, 160);
     await firma(_sig.toDataURL('image/png'), 60, 538, 220, 36);
-    if (/ZUNINO/i.test(relator)) await firma(FIRMA_RELATOR, 322, 538, 220, 36);
+    if (/ZUNINO/i.test(relator)) await firma(FIRMA_RELATOR, 385, 524, 220, 62);
     texto('Entregado y firmado en el portal de capacitaciones · Diploma ' + d.codigo, 44, 718, 520);
-    await firma(FIRMA_RELATOR, 75, 656, 130, 34);   // elaborado por
+    await firma(FIRMA_RELATOR, 70, 647, 140, 62);   // elaborado por
     if (prueba) { const q = await L.PDFDocument.load(prueba); (await doc.copyPages(q, q.getPageIndices())).forEach(x => doc.addPage(x)); }
     return doc.saveAsBase64();
   }
